@@ -1,0 +1,30 @@
+engine:
+  capture_fps: 5
+  dry_run: false
+  humanize: true
+  max_failures: 3
+
+safety:
+  pause_on_user_mouse: true
+  max_cpu_percent: 80
+
+llm:
+  enabled: false
+  provider: openai
+  model: gpt-4o-mini
+  api_key_env: OPENAI_API_KEY
+
+ocr:
+  enabled: true
+  engine: template  # template | easyocr
+
+memory:
+  enabled: false
+
+server:
+  host: 127.0.0.1
+  port: 8765
+
+recording:
+  enabled: true
+  max_frames: 500

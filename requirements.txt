@@ -1,0 +1,30 @@
+# Core
+numpy>=1.26.0
+opencv-python>=4.9.0
+mss>=9.0.1
+pywin32>=306
+pydirectinput>=1.0.4
+PyYAML>=6.0.1
+Pillow>=10.2.0
+
+# Server / UI bridge
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+websockets>=12.0
+pydantic>=2.6.0
+
+# Phase 3 - OCR (optional, lazy-loaded)
+# easyocr>=1.7.1
+
+# Phase 3 - Memory reading (optional)
+# pymem>=1.13.0
+
+# Phase 4 - LLM (optional)
+openai>=1.12.0
+httpx>=0.27.0
+
+# Logging
+aiosqlite>=0.20.0
+
+# Dev / test
+pytest>=8.0.0

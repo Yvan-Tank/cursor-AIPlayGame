@@ -1,0 +1,59 @@
+id: template
+name: Game Profile Template
+description: Copy this folder to create a new game adapter.
+
+window:
+  title_pattern: ".*Game.*"
+
+perception:
+  capture_fps: 5
+  scene_rois:
+    main_menu: [0.4, 0.0, 0.6, 0.15]
+    battle: [0.0, 0.7, 0.3, 1.0]
+    settlement: [0.3, 0.3, 0.7, 0.7]
+  ocr_rois:
+    - [0.02, 0.02, 0.2, 0.08]
+  templates: {}
+  # templates:
+  #   main_menu: assets/main_menu.png
+
+memory:
+  enabled: false
+  offsets: {}
+
+rules:
+  main_menu:
+    - when:
+        stamina:
+          op: gte
+          value: 10
+      actions:
+        - type: click
+          x: 0.55
+          y: 0.62
+          label: enter_dungeon
+        - type: wait
+          duration_ms: 1500
+  battle:
+    - when: {}
+      actions:
+        - type: key_press
+          key: space
+          label: attack
+        - type: wait
+          duration_ms: 800
+  settlement:
+    - when: {}
+      actions:
+        - type: click
+          x: 0.5
+          y: 0.78
+          label: claim_reward
+        - type: wait
+          duration_ms: 1200
+
+tasks:
+  daily_routine:
+    - enter_dungeon
+    - auto_battle
+    - claim_reward

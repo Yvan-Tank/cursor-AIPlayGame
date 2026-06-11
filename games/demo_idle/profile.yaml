@@ -1,0 +1,68 @@
+id: demo_idle
+name: Demo Idle Game
+description: Generic 2D idle/dungeon crawler profile for MVP validation.
+
+window:
+  title_pattern: ".*"
+
+perception:
+  capture_fps: 5
+  scene_rois:
+    main_menu: [0.35, 0.0, 0.65, 0.2]
+    battle: [0.0, 0.65, 0.35, 1.0]
+    settlement: [0.25, 0.25, 0.75, 0.75]
+  ocr_rois:
+    - [0.05, 0.03, 0.25, 0.1]
+    - [0.7, 0.03, 0.95, 0.1]
+
+memory:
+  enabled: false
+  offsets: {}
+
+rules:
+  main_menu:
+    - when: {}
+      actions:
+        - type: click
+          x: 0.55
+          y: 0.65
+          label: start_dungeon
+        - type: wait
+          duration_ms: 2000
+  battle:
+    - when:
+        hp_ratio:
+          op: lte
+          value: 0.3
+      actions:
+        - type: key_press
+          key: "1"
+          label: use_potion
+        - type: wait
+          duration_ms: 500
+    - when: {}
+      actions:
+        - type: key_press
+          key: space
+          label: auto_attack
+        - type: wait
+          duration_ms: 700
+  settlement:
+    - when: {}
+      actions:
+        - type: click
+          x: 0.5
+          y: 0.8
+          label: collect_reward
+        - type: click
+          x: 0.5
+          y: 0.55
+          label: confirm
+        - type: wait
+          duration_ms: 1500
+
+tasks:
+  daily_routine:
+    - start_dungeon
+    - auto_attack
+    - collect_reward

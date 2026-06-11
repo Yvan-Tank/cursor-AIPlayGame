@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "profiles": [
+    {
+      "id": "demo_idle",
+      "name": "Demo Idle Game",
+      "description": "Generic 2D idle/dungeon crawler for MVP validation",
+      "tags": ["idle", "2d", "mvp"],
+      "author": "builtin"
+    },
+    {
+      "id": "card_battle",
+      "name": "Card Battle Demo",
+      "description": "Turn-based card game profile",
+      "tags": ["card", "turn-based"],
+      "author": "builtin"
+    }
+  ]
+}
